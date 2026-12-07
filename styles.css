@@ -1220,3 +1220,29 @@ button {
   .cv-two-col { gap: 18px; }
   .tick { width: 12px; height: 3.5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+/* Pulsante Presentazione Completa PDF */
+.project-nav-footer {
+  align-items: center;
+}
+
+.btn-pdf {
+  background-color: var(--proj-color, var(--ink));
+  border-color: var(--proj-color, var(--ink));
+  color: #ffffff;
+}
+
+.btn-pdf:hover {
+  background-color: transparent;
+  color: var(--proj-color, var(--ink));
+}
+
+@media (max-width: 720px) {
+  .project-nav-footer {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  .project-nav-footer .btn {
+    justify-content: center;
+  }
+}
