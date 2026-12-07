@@ -307,4 +307,199 @@
               <div class="profile-frame">
                 <img src="${p.photo}" alt="${esc(p.name)}"
                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="profile-monogra
+                <div class="profile-monogram" style="display:none;"><span class="initials">NC</span></div>
+              </div>
+              <div>
+                <h2 class="cv-name">${p.name}</h2>
+                <p class="cv-role">${t(cv.education[0].title)}</p>
+                <p class="cv-role" style="font-size:0.88rem">${t(p.university)}</p>
+              </div>
+              <div class="cv-contact-list mono">
+                <a href="mailto:${p.email}">${p.email}</a>
+                <a href="tel:+393911483926">${p.phone}</a>
+                <span>${p.location}</span>
+              </div>
+            </div>
+
+            <div class="cv-section">
+              <h3 class="cv-sec-title">${s.cvSections.about}</h3>
+              <p style="max-width:78ch; color:#2b2b2b;">${t(cv.bio)}</p>
+            </div>
+
+            <div class="cv-section">
+              <h3 class="cv-sec-title">${s.cvSections.experience}</h3>
+              ${cv.experience.map((e) => `
+                <div class="cv-entry">
+                  <div class="cv-date">${e.period}</div>
+                  <div>
+                    <div class="cv-entry-title">${t(e.role)}</div>
+                    <div class="cv-entry-sub">${e.org}</div>
+                    <p class="cv-entry-desc">${t(e.desc)}</p>
+                  </div>
+                </div>`).join("")}
+            </div>
+
+            <div class="cv-section">
+              <h3 class="cv-sec-title">${s.cvSections.workshops}</h3>
+              ${cv.workshops.map((w) => `
+                <div class="cv-entry">
+                  <div class="cv-date">${w.period}</div>
+                  <div>
+                    <div class="cv-entry-title">${t(w.title)}</div>
+                    <div class="cv-entry-sub">${t(w.sub)}</div>
+                    <p class="cv-entry-desc">${t(w.desc)}</p>
+                  </div>
+                </div>`).join("")}
+            </div>
+
+            <div class="cv-section">
+              <h3 class="cv-sec-title">${s.cvSections.education}</h3>
+              ${cv.education.map((ed) => `
+                <div class="cv-entry">
+                  <div class="cv-date">${t(ed.period)}</div>
+                  <div>
+                    <div class="cv-entry-title">${t(ed.title)}</div>
+                    <div class="cv-entry-sub">${t(ed.org)}</div>
+                  </div>
+                </div>`).join("")}
+            </div>
+
+            <div class="cv-section">
+              <h3 class="cv-sec-title">${s.cvSections.skills}</h3>
+              <div class="cv-two-col">
+                <div class="skill-group">
+                  <div class="skill-group-title">${s.cvSections.softwareTitle}</div>
+                  ${cv.software.map((sw) => `
+                    <div class="skill-row">
+                      <span>${sw.name}</span>
+                      <span class="skill-ticks" aria-label="${sw.level}/5">${renderSkillTicks(sw.level)}</span>
+                    </div>`).join("")}
+                </div>
+                <div>
+                  <div class="skill-group">
+                    <div class="skill-group-title">${s.cvSections.techSkillsTitle}</div>
+                    ${cv.technicalSkills.map((sk) => `
+                      <div class="skill-row">
+                        <span>${t(sk)}</span>
+                        <span class="skill-ticks" aria-label="${sk.level}/5">${renderSkillTicks(sk.level)}</span>
+                      </div>`).join("")}
+                  </div>
+                  <div class="skill-group">
+                    <div class="skill-group-title">${s.cvSections.softSkillsTitle}</div>
+                    ${cv.softSkills.map((sk) => `
+                      <div class="skill-row">
+                        <span>${t(sk)}</span>
+                        <span class="skill-ticks" aria-label="${sk.level}/5">${renderSkillTicks(sk.level)}</span>
+                      </div>`).join("")}
+                  </div>
+                  <div class="skill-group">
+                    <div class="skill-group-title">${s.cvSections.languages}</div>
+                    ${cv.languages.map((l) => `
+                      <div class="lang-row">
+                        <span>${t(l.name)}</span>
+                        <span class="mono">${t(l.level)}</span>
+                      </div>`).join("")}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>`;
+
+    document.getElementById("print-cv-btn").addEventListener("click", () => window.print());
+  }
+
+  function initBeforeAfterSlider() {
+    const slider = document.getElementById("ba-slider");
+    const after = document.getElementById("ba-after");
+    const handle = document.getElementById("ba-handle");
+    if (!slider || !after || !handle) return;
+    let dragging = false;
+
+    const setPos = (clientX) => {
+      const rect = slider.getBoundingClientRect();
+      const pct = Math.max(2, Math.min(98, ((clientX - rect.left) / rect.width) * 100));
+      after.style.clipPath = `inset(0 0 0 ${pct}%)`;
+      handle.style.left = `${pct}%`;
+      handle.setAttribute("aria-valuenow", Math.round(pct));
+    };
+
+    handle.addEventListener("pointerdown", (e) => { dragging = true; handle.setPointerCapture(e.pointerId); });
+    slider.addEventListener("pointerdown", (e) => { dragging = true; setPos(e.clientX); });
+    window.addEventListener("pointermove", (e) => { if (dragging) setPos(e.clientX); });
+    window.addEventListener("pointerup", () => { dragging = false; });
+  }
+
+  function openLightbox(index) {
+    if (!state.lightboxItems.length) return;
+    state.lightboxIndex = index;
+    const item = state.lightboxItems[index];
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.caption;
+    lightboxCap.textContent = item.caption;
+    lightboxEl.classList.add("open");
+    lightboxEl.setAttribute("aria-hidden", "false");
+  }
+
+  function closeLightbox() {
+    lightboxEl.classList.remove("open");
+    lightboxEl.setAttribute("aria-hidden", "true");
+  }
+
+  function stepLightbox(dir) {
+    const len = state.lightboxItems.length;
+    if (len) openLightbox((state.lightboxIndex + dir + len) % len);
+  }
+
+  function render() {
+    parseHash();
+    updateChromeText();
+    if (state.route === "home") renderHome();
+    else if (state.route === "portfolio") renderPortfolio();
+    else if (state.route === "project") renderProjectDetail();
+    else if (state.route === "cv") renderCV();
+  }
+
+  document.addEventListener("click", (e) => {
+    const routeLink = e.target.closest("[data-route]");
+    if (routeLink) { e.preventDefault(); navigate(routeLink.dataset.route); return; }
+
+    const card = e.target.closest("[data-open-project]");
+    if (card) { navigate(`project/${card.dataset.openProject}`); return; }
+
+    const filterBtn = e.target.closest("[data-filter]");
+    if (filterBtn) { state.filter = filterBtn.dataset.filter; renderPortfolio(); return; }
+
+    const zoomThumb = e.target.closest("[data-zoom-index]");
+    if (zoomThumb) {
+      const thumbImg = zoomThumb.querySelector("img");
+      if (thumbImg && thumbImg.style.display !== "none") openLightbox(Number(zoomThumb.dataset.zoomIndex));
+    }
+  });
+
+  document.getElementById("lang-toggle").addEventListener("click", () => {
+    state.lang = state.lang === "it" ? "en" : "it";
+    localStorage.setItem("nc_lang", state.lang);
+    render();
+  });
+
+  document.getElementById("menu-toggle").addEventListener("click", () => {
+    document.getElementById("mobile-nav").classList.toggle("open");
+  });
+
+  document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+  document.getElementById("lightbox-prev").addEventListener("click", () => stepLightbox(-1));
+  document.getElementById("lightbox-next").addEventListener("click", () => stepLightbox(1));
+  lightboxEl.addEventListener("click", (e) => { if (e.target === lightboxEl) closeLightbox(); });
+
+  document.addEventListener("keydown", (e) => {
+    if (!lightboxEl.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") stepLightbox(-1);
+    if (e.key === "ArrowRight") stepLightbox(1);
+  });
+
+  window.addEventListener("hashchange", render);
+  render();
+})();
