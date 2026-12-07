@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Niccolò Carotenuto — Ingegneria Edile-Architettura | Portfolio & CV</title>
+  <meta name="description" content="Portfolio di architettura e curriculum vitae di Niccolò Carotenuto, studente in Ingegneria Edile-Architettura presso l'Università degli Studi di Perugia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..500&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- HEADER FISSO -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-route="home">
+        <span class="brand-name">NICCOLÒ CAROTENUTO</span>
+        <span class="brand-tag" data-i18n="brandTag">INGEGNERIA EDILE-ARCHITETTURA · UNIPG</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigazione principale">
+        <a href="#home" class="nav-link" data-route="home" data-i18n="navHome">Home</a>
+        <a href="#portfolio" class="nav-link" data-route="portfolio" data-i18n="navPortfolio">Portfolio</a>
+        <a href="#cv" class="nav-link" data-route="cv" data-i18n="navCv">CV</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Cambia lingua">
+          <span class="lang-opt" data-lang="it">IT</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-opt" data-lang="en">EN</span>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="#home" class="mobile-link" data-route="home" data-i18n="navHome">Home</a>
+      <a href="#portfolio" class="mobile-link" data-route="portfolio" data-i18n="navPortfolio">Portfolio</a>
+      <a href="#cv" class="mobile-link" data-route="cv" data-i18n="navCv">CV</a>
+    </div>
+  </header>
+
+  <!-- CONTENUTO PRINCIPALE DINAMICO -->
+  <main id="app" tabindex="-1"></main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <p class="footer-label" data-i18n="footerRole">Ingegneria Edile-Architettura — UNIPG</p>
+        <p class="footer-copy">© <span id="year-now">2026</span> Niccolò Carotenuto · Deruta (PG), Italia</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:ncarotenuto6@gmail.com">ncarotenuto6@gmail.com</a>
+        <a href="tel:+393911483926">+39 391 148 3926</a>
+        <a href="#cv" data-route="cv" data-i18n="navCvFull">Curriculum Vitae</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX ZOOM TAVOLE -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Chiudi">×</button>
+    <button class="lightbox-nav prev" id="lightbox-prev" type="button" aria-label="Precedente">←</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-nav next" id="lightbox-next" type="button" aria-label="Successiva">→</button>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
