@@ -35,6 +35,7 @@ const SITE_DATA = {
       backToPortfolio: "← Torna al Portfolio",
       prevProject: "← Progetto precedente",
       nextProject: "Progetto successivo →",
+      fullPdf: "Presentazione completa (PDF) ↗",
       compareTitle: "Confronto Interattivo — Prima / Dopo",
       compareHint: "Trascina il cursore per confrontare lo stato attuale con il progetto",
       beforeLabel: "Stato attuale",
@@ -94,6 +95,7 @@ const SITE_DATA = {
       backToPortfolio: "← Back to Portfolio",
       prevProject: "← Previous project",
       nextProject: "Next project →",
+      fullPdf: "Full Presentation (PDF) ↗",
       compareTitle: "Interactive Comparison — Before / After",
       compareHint: "Drag the handle to compare existing conditions and design proposal",
       beforeLabel: "Existing",
@@ -274,6 +276,7 @@ const SITE_DATA = {
       team: "N. Carotenuto, A. Massarelli, A. Rosini",
       software: "AutoCAD, Rhinoceros, Twinmotion / D5, Photoshop, Illustrator",
       cover: "img/p01/cover.jpg",
+      pdf: "pdf/p01.pdf",
       pdfHint: "PDF 'Tra Terra e Cielo' · pag. 39",
       summary: {
         it: "Ai margini della Fortezza Medicea di Sansepolcro, l'intervento scava un nuovo polo culturale dedicandolo a Piero della Francesca senza competere con le mura storiche. Tre livelli ipogei ruotano attorno a un grande cono vetrato in acciaio reticolare che porta la luce zenitale fino alla quota -13,20 m, trasformando il tetto-giardino in un nuovo belvedere urbano.",
@@ -315,6 +318,7 @@ const SITE_DATA = {
       team: "N. Carotenuto, F. Garcia-Coca Piera, A. Massarelli, A. Rosini",
       software: "AutoCAD, Agisoft Metashape, Revit, Photoshop, Illustrator",
       cover: "img/p02/after.jpg",
+      pdf: "pdf/p02.pdf",
       pdfHint: "PDF 'Chiesa di San Donato' · pag. 53 o 55",
       summary: {
         it: "Intervento di conservazione e rifunzionalizzazione sui ruderi della chiesa romanica di San Donato (XI sec., probabilmente impostata su una tanella etrusca) lungo il Cammino di Annibale. Dopo il rilievo diretto e fotogrammetrico e la mappatura dei degradi, il progetto consolida il campanile a vela con un'anima in acciaio HEB 140, integra un nuovo sperone in laterizio e reinterpreta il volume perduto con una copertura leggera in legno lamellare e acciaio Corten A.",
@@ -359,6 +363,7 @@ const SITE_DATA = {
       team: "N. Carotenuto, F. Garcia-Coca Piera, L. Giancotti, A. Massarelli, L. M. Petrini, A. Rosini",
       software: "AutoCAD, Revit, Photoshop, Illustrator",
       cover: "img/p03/cover.jpg",
+      pdf: "pdf/p03.pdf",
       pdfHint: "PDF 'Cartiera Sordini' · pag. 1",
       summary: {
         it: "Recupero del Lotto 2 della storica Cartiera Abramo Sordini affacciata sulla gola del fiume Menotre. L'ex magazzino con soletta Hennebique e le tre vasche del depuratore vengono convertiti in centro benessere (percorso Kneipp, vasche termali e bagno turco ipogeo), mentre un nuovo solaio sopraelevato su profili HEB 320 ospita sei unità ricettive in X-Lam immerse nel verde.",
@@ -398,6 +403,7 @@ const SITE_DATA = {
       team: "N. Carotenuto, A. Massarelli",
       software: "Disegno a mano (China su carta), Rhinoceros, Photoshop",
       cover: "img/p04/cover.jpg",
+      pdf: "pdf/p04.pdf",
       pdfHint: "PDF 'Il Sogno di Francesco - Nuvole' · pag. 14 o 18",
       summary: {
         it: "Un'architettura costruita come una nuvola abitabile, ispirata alle poesie di Wisława Szymborska e ai cieli di Constable. Il progetto si articola in quattro momenti percettivi — Sguardo, Soglia, Spaesamento e Sintesi — attraverso un sistema di piani orizzontali ondulati e un filtro di lamelle che dissolve il confine tra terra e cielo, rappresentato interamente a china su carta materica.",
@@ -436,6 +442,7 @@ const SITE_DATA = {
       team: "N. Carotenuto, A. Massarelli, S. Minutoli, A. Rosini, B. Sfrappa",
       software: "AutoCAD, Revit, Photoshop, Illustrator",
       cover: "img/p05/cover.jpg",
+      pdf: "pdf/p05.pdf",
       pdfHint: "PDF 'Bivacco 2169' · pag. 1 o 17",
       summary: {
         it: "A 2.150 metri sul Monte Bove Sud, il progetto dà nuova vita ai due grandi setti in cemento armato della stazione di monte dell'ex funivia Leitner (1974–1994). Due moduli tubolari a sezione trapezoidale in acciaio (IPE 360 e tubolari 120x120) si incastrano a croce nei setti esistenti rimanendo sospesi nel vuoto, rivestiti esternamente in pannelli fibrocemento OKO e internamente in compensato marino okoumé.",
@@ -474,6 +481,7 @@ const SITE_DATA = {
       team: "N. Carotenuto, F. Garcia Coca Piera, A. Rosini, L. M. Petrini, A. Massarelli",
       software: "QGIS, AutoCAD, Illustrator, Photoshop",
       cover: "img/p06/cover.jpg",
+      pdf: "pdf/p06.pdf",
       pdfHint: "PDF 'Ricucire per riappropriarsi' · pag. 45",
       summary: {
         it: "Strategia di rigenerazione urbana per Spoleto nata da un'indagine partecipata con i residenti e dall'analisi GIS/SWOT dei sistemi insediativo, infrastrutturale e ambientale. Il Torrente Tessino diventa la nuova spina dorsale ecologica e ciclopedonale che ricuce la città storica ai quartieri recenti e alle ciclovie regionali attraverso cinque schemi d'assetto.",
@@ -517,6 +525,7 @@ const SITE_DATA = {
       team: "N. Carotenuto, A. Rosini, A. Massarelli",
       software: "AutoCAD, Rhinoceros, D5 / Twinmotion, Photoshop",
       cover: "img/p07/cover.jpg",
+      pdf: "pdf/p07.pdf",
       pdfHint: "PDF 'Hands-Mark' · pag. 74 o 76",
       summary: {
         it: "Un piccolo padiglione contemplativo inserito lungo il pendio verde adiacente al complesso universitario di Perugia. Ispirato al gesto delle mani raccolte in preghiera, due volumi triangolari in calcestruzzo faccia vista si protendono dal declivio mentre un'alta vela forata in acciaio Corten filtra la luce naturale, definendo uno spazio raccolto tra terra e cielo.",
@@ -554,6 +563,7 @@ const SITE_DATA = {
       team: "N. Carotenuto, A. Massarelli, A. Rosini",
       software: "Agisoft Metashape, AutoCAD, Photoshop, Illustrator",
       cover: "img/p08/cover.jpg",
+      pdf: "pdf/p08.pdf",
       pdfHint: "PDF 'Rilievo dell'Architettura' · pag. 14 o 15",
       summary: {
         it: "Campagna integrata di rilievo e ricerca storica su due monumenti funerari dei primi del '900 progettati dagli scultori perugini Romano e Venusto Mignini (1908) e Giuseppe Frenguelli con Bruto Mosci (1915). L'elaborazione fotogrammetrica su Agisoft Metashape ha prodotto nuvole di punti e ortomosaici ad alta precisione per la restituzione CAD geometrica, materica, cromatica e lo studio delle proporzioni auree.",
@@ -591,6 +601,7 @@ const SITE_DATA = {
       team: "N. Carotenuto, A. Massarelli, A. Rosini",
       software: "Rhinoceros, Grasshopper, Twinmotion / D5, Photoshop",
       cover: "img/p09/cover.jpg",
+      pdf: "pdf/p09.pdf",
       pdfHint: "PDF 'Shigeru Ban' · pag. 10",
       summary: {
         it: "Decodifica geometrica e ricostruzione parametrica della celebre copertura intrecciata della Haesley Nine Bridges Club House di Shigeru Ban. Partendo dallo studio dell'intreccio tradizionale coreano in bambù, l'intera maglia esagonale a colonne arborescenti è stata generata tramite definizione algoritmica in Grasshopper e testata nel contesto reale tramite fotomontaggi e render.",
@@ -628,6 +639,7 @@ const SITE_DATA = {
       team: "N. Carotenuto",
       software: "Grafite e china su carta da disegno",
       cover: "img/p10/cover.jpg",
+      pdf: "pdf/p10.pdf",
       pdfHint: "PDF 'L'arte del disegno a mano' · pag. 2 o 3",
       summary: {
         it: "Una selezione curata di tavole eseguite interamente a mano libera e con strumenti tradizionali. Un'indagine sul rapporto tra geometria rigorosa e percezione spaziale: prospettive accidentali e a quadro inclinato, assonometrie, costruzione di archi e volte storiche (a botte, a padiglione, a vela e a crociera), ordini classici e modanature.",
