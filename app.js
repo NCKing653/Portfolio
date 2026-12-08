@@ -195,6 +195,7 @@
               <p class="sec-kicker mono">${s.portfolioKicker}</p>
               <h1 class="sec-title">${s.portfolioTitle}</h1>
             </div>
+            <a href="${t(SITE_DATA.profile.portfolioPdf)}" target="_blank" rel="noopener" class="btn btn-primary">${s.downloadPortfolio}</a>
           </div>
           <div class="filter-bar" role="tablist">
             ${filterKeys.map((key) => `
