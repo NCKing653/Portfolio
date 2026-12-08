@@ -15,6 +15,70 @@ const SITE_DATA = {
     }
   },
 
+  press: {
+    kicker: {
+      it: "WORKSHOP INTERNAZIONALE & STAMPA · 10/2025",
+      en: "INTERNATIONAL WORKSHOP & PRESS · 10/2025"
+    },
+    sectionTitle: {
+      it: "In evidenza — Harvard GSD × UNIPG",
+      en: "Featured — Harvard GSD × UNIPG"
+    },
+    badge: {
+      it: "Pubblicato su PerugiaToday",
+      en: "Featured on PerugiaToday"
+    },
+    title: {
+      it: "Perugia in Cross Roads · Natural Music Park",
+      en: "Perugia in Cross Roads · Natural Music Park"
+    },
+    subtitle: {
+      it: "Con Toshiko Mori (Harvard GSD) · Esposto all'Università per Stranieri di Perugia",
+      en: "With Toshiko Mori (Harvard GSD) · Exhibited at University for Foreigners of Perugia"
+    },
+    desc: {
+      it: "Durante il workshop internazionale guidato da Toshiko Mori con gli studenti di Harvard GSD, il progetto ripensa l'area di Str. S. Galigano – Rimbocchi come un parco sonoro immerso nel verde: un padiglione semi-aperto curvo affacciato su un palco naturale, laboratori musicali, una bottega di liuteria (Luthier Workshop) e installazioni di tubi metallici mossi dal vento («Nature Making Music»). Uno degli acquerelli originali è stato selezionato e pubblicato su PerugiaToday.",
+      en: "Developed during the international workshop led by Toshiko Mori alongside Harvard GSD students, the proposal reimagines Str. S. Galigano – Rimbocchi as an open-air sonic park: a curved semi-open pavilion overlooking a natural stage, music labs, a luthier workshop, and wind-activated metal tube installations ('Nature Making Music'). One of the hand-painted watercolors was featured on PerugiaToday."
+    },
+    articleUrl: "https://www.perugiatoday.it/attualita/progetti-studenti-harvard-toshiko-mori.html",
+    articleCta: {
+      it: "Leggi l'articolo su PerugiaToday ↗",
+      en: "Read article on PerugiaToday ↗"
+    },
+    images: [
+      {
+        src: "img/harvard/published.jpg",
+        tall: true,
+        contain: true,
+        caption: {
+          it: "Natural Music Park — acquerello originale esposto alla Stranieri e pubblicato su PerugiaToday",
+          en: "Natural Music Park — original watercolor exhibited in Perugia and featured on PerugiaToday"
+        },
+        hint: "Carica img/harvard/published.jpg"
+      },
+      {
+        src: "img/harvard/concept.jpg",
+        tall: false,
+        contain: true,
+        caption: {
+          it: "Project Development Concept — padiglione curvo, Luthier Workshop e tubi sonori 'Nature Making Music'",
+          en: "Project Development Concept — curved pavilion, Luthier Workshop & wind-sound tubes"
+        },
+        hint: "Carica img/harvard/concept.jpg"
+      },
+      {
+        src: "img/harvard/group.jpg",
+        tall: false,
+        contain: false,
+        caption: {
+          it: "Perugia al tramonto — foto di gruppo con Toshiko Mori e gli studenti di Harvard GSD e UNIPG",
+          en: "Perugia at sunset — group photo with Toshiko Mori, Harvard GSD and UNIPG students"
+        },
+        hint: "Carica img/harvard/group.jpg"
+      }
+    ]
+  },
+
   ui: {
     it: {
       brandTag: "INGEGNERIA EDILE-ARCHITETTURA · UNIPG",
@@ -199,14 +263,21 @@ const SITE_DATA = {
       },
       {
         period: "10/2025",
-        title: "Workshop \"PERUGIA IN CROSS ROADS\"",
+        title: "Workshop \"PERUGIA IN CROSS ROADS\" — Natural Music Park",
         sub: {
-          it: "In collaborazione con Harvard University",
-          en: "In collaboration with Harvard University"
+          it: "Harvard Graduate School of Design (con Toshiko Mori) × UNIPG · Esposto all'Università per Stranieri",
+          en: "Harvard Graduate School of Design (with Toshiko Mori) × UNIPG · Exhibited at University for Foreigners"
         },
         desc: {
-          it: "Laboratorio progettuale internazionale sulle trasformazioni urbane e le connessioni strategiche del capoluogo umbro.",
-          en: "International design workshop addressing urban transformations and strategic spatial connections in Perugia."
+          it: "Laboratorio progettuale internazionale sulle connessioni urbane di Perugia (Str. S. Galigano – Rimbocchi). Progetto di parco musicale con padiglione semi-aperto e bottega di liuteria, con acquerello pubblicato su PerugiaToday.",
+          en: "International design workshop on Perugia's urban crossroads (Str. S. Galigano – Rimbocchi). Concept for a Natural Music Park with semi-open pavilion and luthier workshop; original watercolor featured on PerugiaToday."
+        },
+        link: {
+          url: "https://www.perugiatoday.it/attualita/progetti-studenti-harvard-toshiko-mori.html",
+          label: {
+            it: "Leggi articolo su PerugiaToday ↗",
+            en: "Read article on PerugiaToday ↗"
+          }
         }
       }
     ],
