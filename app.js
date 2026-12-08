@@ -99,6 +99,12 @@
     const s = SITE_DATA.ui[state.lang];
     const featured = SITE_DATA.projects.filter((p) => p.featured);
     const cv = SITE_DATA.cv;
+    const press = SITE_DATA.press;
+
+    state.lightboxItems = press.images.map((im) => ({
+      src: im.src,
+      caption: t(im.caption)
+    }));
 
     appEl.innerHTML = `
       <section class="hero">
@@ -140,6 +146,39 @@
         <div class="container">
           <div class="sec-head">
             <div>
+              <p class="sec-kicker mono">${t(press.kicker)}</p>
+              <h2 class="sec-title">${t(press.sectionTitle)}</h2>
+            </div>
+            <a href="${press.articleUrl}" target="_blank" rel="noopener" class="link-arrow">${t(press.articleCta)}</a>
+          </div>
+
+          <div class="press-box">
+            <div class="press-mosaic">
+              ${press.images.map((im, i) => `
+                <div class="press-photo ${im.tall ? "tall" : ""} ${im.contain ? "contain" : ""}" data-zoom-index="${i}">
+                  <img src="${im.src}" alt="${esc(t(im.caption))}" loading="lazy"
+                       data-hint="${esc(im.hint)}" onerror="handleImgFallback(this)" />
+                  <span class="zoom-hint">${s.zoomBadge}</span>
+                </div>`).join("")}
+            </div>
+
+            <div class="press-content">
+              <span class="press-badge">${t(press.badge)}</span>
+              <h3 class="press-title">${t(press.title)}</h3>
+              <p class="press-sub">${t(press.subtitle)}</p>
+              <p class="press-desc">${t(press.desc)}</p>
+              <div class="press-actions">
+                <a href="${press.articleUrl}" target="_blank" rel="noopener" class="btn btn-pdf" style="--proj-color:#4E7D78;">${t(press.articleCta)}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad border-top">
+        <div class="container">
+          <div class="sec-head">
+            <div>
               <p class="sec-kicker mono">${s.cvPreviewKicker}</p>
               <h2 class="sec-title">${s.cvPreviewTitle}</h2>
             </div>
@@ -166,7 +205,7 @@
               </div>
               <div class="highlight-item">
                 <span class="mono">${s.cvSections.workshops}</span>
-                <p>Harvard Cross Roads (2025) · BIP European Heritage (2026)</p>
+                <p>Harvard GSD × Toshiko Mori (2025) · BIP European Heritage (2026)</p>
               </div>
               <div class="highlight-item">
                 <span class="mono">${s.cvSections.softwareTitle}</span>
@@ -363,6 +402,7 @@
                     <div class="cv-entry-title">${t(w.title)}</div>
                     <div class="cv-entry-sub">${t(w.sub)}</div>
                     <p class="cv-entry-desc">${t(w.desc)}</p>
+                    ${w.link ? `<a href="${w.link.url}" target="_blank" rel="noopener" class="cv-ext-link">${t(w.link.label)}</a>` : ""}
                   </div>
                 </div>`).join("")}
             </div>
@@ -423,7 +463,6 @@
       </section>`;
   }
 
-  /* ---------- GENERATORE PORTFOLIO PDF A4 ORIZZONTALE ---------- */
   function renderTocRow(proj) {
     return `
       <div class="pf-toc-row">
@@ -542,7 +581,6 @@
       </div>
 
       <div class="pf-book-stage">
-        <!-- PAGINA 1: COPERTINA -->
         <section class="pf-sheet pf-cover">
           <div class="pf-corners">
             <span>2026</span>
@@ -559,7 +597,6 @@
           </div>
         </section>
 
-        <!-- PAGINA 2: PROFILO & CONTATTI -->
         <section class="pf-sheet pf-about-sheet">
           <div class="pf-about-top">
             <span class="pf-about-kicker">${isIt ? "PROFILO" : "ABOUT ME"}</span>
@@ -585,7 +622,6 @@
           </div>
         </section>
 
-        <!-- PAGINA 3: INDICE DEDICATO -->
         <section class="pf-sheet pf-toc-sheet">
           <div class="pf-toc-header">
             <span class="pf-toc-heading">${isIt ? "INDICE" : "CONTENTS"}</span>
@@ -603,10 +639,8 @@
           </div>
         </section>
 
-        <!-- PROGETTI 01–10 -->
         ${projectSheetsHtml}
 
-        <!-- RETRO COPERTINA -->
         <section class="pf-sheet pf-cover">
           <div class="pf-corners">
             <span>2026</span>
