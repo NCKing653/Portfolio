@@ -300,7 +300,7 @@
               <p class="sec-kicker mono">${s.cvBadge}</p>
               <h1 class="sec-title">${p.name}</h1>
             </div>
-            <button class="btn btn-primary" id="print-cv-btn" type="button">↓ ${s.printCv}</button>
+            <a href="${t(cv.pdf)}" target="_blank" rel="noopener" class="btn btn-primary">${s.printCv}</a>
           </div>
           <div class="cv-sheet">
             <div class="cv-header">
@@ -406,8 +406,6 @@
           </div>
         </div>
       </section>`;
-
-    document.getElementById("print-cv-btn").addEventListener("click", () => window.print());
   }
 
   function initBeforeAfterSlider() {
