@@ -919,7 +919,6 @@ button {
   font-size: 1rem;
 }
 
-/* Email e contatti in minuscolo pulito (non maiuscolo!) */
 .cv-contact-list {
   text-align: right;
   font-size: 0.86rem;
@@ -1039,6 +1038,397 @@ button {
   padding: 0.45rem 0;
   border-bottom: 1px dashed #ecece8;
   font-size: 0.92rem;
+}
+
+/* =========================================================
+   GENERATORE PDF PORTFOLIO A4 ORIZZONTALE (#print-portfolio)
+   ========================================================= */
+.pf-book-toolbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 1.25rem 0;
+}
+
+.pf-book-toolbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.pf-book-stage {
+  background: #e9e9e5;
+  padding: 2.5rem 1.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.pf-sheet {
+  width: 297mm;
+  height: 209mm;
+  background: #ffffff;
+  color: #161616;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Copertina & Retro */
+.pf-cover {
+  padding: 16mm 18mm;
+  justify-content: space-between;
+}
+
+.pf-corners {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  letter-spacing: 0.16em;
+  color: #444444;
+}
+
+.pf-cover-center {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5mm;
+}
+
+.pf-cover-title {
+  font-family: var(--font-display);
+  font-size: 38pt;
+  font-weight: 400;
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+}
+
+.pf-cover-line {
+  width: 28mm;
+  height: 1px;
+  background: #161616;
+}
+
+.pf-cover-sub {
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  letter-spacing: 0.16em;
+  color: #666666;
+  text-transform: uppercase;
+}
+
+.pf-dot {
+  width: 5.5mm;
+  height: 5.5mm;
+  border-radius: 50%;
+  background: #161616;
+  display: inline-block;
+}
+
+/* Pagina Profilo + Indice */
+.pf-index-sheet {
+  padding: 16mm 18mm;
+  display: grid;
+  grid-template-columns: 102mm 1fr;
+  gap: 16mm;
+  height: 100%;
+}
+
+.pf-index-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid #e4e4e2;
+  padding-right: 12mm;
+}
+
+.pf-index-photo {
+  width: 38mm;
+  aspect-ratio: 4 / 5;
+  background: #f0f0ec;
+  border: 1px solid #e4e4e2;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6mm;
+}
+
+.pf-index-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pf-index-bio {
+  font-size: 9.2pt;
+  line-height: 1.55;
+  color: #333333;
+}
+
+.pf-index-contacts {
+  font-family: var(--font-mono);
+  font-size: 8.5pt;
+  line-height: 1.65;
+  color: #333333;
+  border-top: 1px solid #e4e4e2;
+  padding-top: 5mm;
+}
+
+.pf-index-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pf-index-kicker {
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  letter-spacing: 0.16em;
+  color: #666666;
+  margin-bottom: 7mm;
+}
+
+.pf-toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3.4mm;
+}
+
+.pf-toc-row {
+  display: grid;
+  grid-template-columns: 10mm 5mm 1fr auto;
+  align-items: center;
+  gap: 3.5mm;
+  padding-bottom: 2.5mm;
+  border-bottom: 1px solid #efefeb;
+}
+
+.pf-toc-num {
+  font-family: var(--font-display);
+  font-size: 13pt;
+  font-weight: 500;
+}
+
+.pf-toc-swatch {
+  width: 3.5mm;
+  height: 3.5mm;
+  display: inline-block;
+}
+
+.pf-toc-title {
+  font-family: var(--font-display);
+  font-size: 10.5pt;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.pf-toc-sub {
+  font-size: 8pt;
+  color: #666666;
+}
+
+.pf-toc-year {
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  color: #666666;
+}
+
+/* Pagina Intro Progetto (Colonna colorata + Copertina) */
+.pf-proj-intro {
+  display: grid;
+  grid-template-columns: 118mm 1fr;
+  height: 100%;
+}
+
+.pf-proj-side {
+  color: #ffffff;
+  padding: 14mm 13mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pf-proj-num {
+  font-family: var(--font-display);
+  font-size: 32pt;
+  line-height: 1;
+  opacity: 0.9;
+  margin-bottom: 3mm;
+}
+
+.pf-proj-title {
+  font-family: var(--font-display);
+  font-size: 19pt;
+  font-weight: 500;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin-bottom: 5mm;
+}
+
+.pf-proj-specs {
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 4mm 0;
+  margin-bottom: 5mm;
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+  font-size: 8.2pt;
+}
+
+.pf-proj-specs div strong {
+  font-family: var(--font-mono);
+  font-size: 7pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.78;
+  margin-right: 4px;
+}
+
+.pf-proj-summary {
+  font-size: 8.8pt;
+  line-height: 1.55;
+  opacity: 0.95;
+}
+
+.pf-proj-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+  margin-top: 4mm;
+}
+
+.pf-proj-tags span {
+  font-family: var(--font-mono);
+  font-size: 6.8pt;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 1mm 2.5mm;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.pf-proj-hero-pane {
+  padding: 14mm 14mm 11mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+}
+
+.pf-hero-img-box {
+  flex: 1;
+  min-height: 0;
+  background: #f8f8f6;
+  border: 1px solid #ecece8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3mm;
+  overflow: hidden;
+}
+
+.pf-hero-img-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Pagina Tavole 2x2 */
+.pf-plates-sheet {
+  padding: 11mm 14mm 10mm;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 5mm;
+}
+
+.pf-sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid #e4e4e2;
+  padding-bottom: 2.5mm;
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  letter-spacing: 0.08em;
+  color: #555555;
+  text-transform: uppercase;
+}
+
+.pf-sheet-header strong {
+  color: #161616;
+  font-weight: 500;
+}
+
+.pf-plates-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 5mm 7mm;
+}
+
+.pf-plates-grid.count-2 {
+  grid-template-rows: 1fr;
+}
+
+.pf-plates-grid.count-1 {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+.pf-plate-cell {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 2mm;
+}
+
+.pf-plate-frame {
+  flex: 1;
+  min-height: 0;
+  background: #f8f8f6;
+  border: 1px solid #ecece8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2mm;
+  overflow: hidden;
+}
+
+.pf-plate-frame img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.pf-plate-cap {
+  font-family: var(--font-mono);
+  font-size: 7.2pt;
+  color: #555555;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf-sheet-footer {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 7.2pt;
+  color: #888888;
+  padding-top: 2mm;
+  border-top: 1px solid #f0f0ec;
 }
 
 /* ---------------- FOOTER ---------------- */
@@ -1194,7 +1584,7 @@ button {
 }
 
 /* =========================================================
-   STAMPA / ESPORTAZIONE PDF A4 OTTIMIZZATA (ZERO TAGLI)
+   STAMPA / ESPORTAZIONE PDF (CV A4 VERTICALE + PORTFOLIO A4 ORIZZONTALE)
    ========================================================= */
 @media print {
   @page {
@@ -1217,6 +1607,7 @@ button {
   .site-header,
   .site-footer,
   .cv-toolbar,
+  .pf-book-toolbar,
   .lightbox {
     display: none !important;
   }
@@ -1226,15 +1617,9 @@ button {
     padding: 0;
   }
 
-  .cv-page {
-    padding: 0;
-  }
-
-  .cv-sheet {
-    border: none;
-    padding: 0;
-    background: #ffffff;
-  }
+  /* --- CV A4 Verticale --- */
+  .cv-page { padding: 0; }
+  .cv-sheet { border: none; padding: 0; background: #ffffff; }
 
   .cv-header {
     grid-template-columns: 92px 1fr auto;
@@ -1245,34 +1630,13 @@ button {
     page-break-inside: avoid;
   }
 
-  .cv-header .profile-frame {
-    width: 92px;
-  }
+  .cv-header .profile-frame { width: 92px; }
+  .cv-name { font-size: 21pt; line-height: 1.05; }
+  .cv-role { font-size: 9.5pt; margin-top: 3px; }
+  .cv-contact-list { font-size: 8.5pt; text-transform: none; gap: 3px; }
 
-  .cv-name {
-    font-size: 21pt;
-    line-height: 1.05;
-  }
-
-  .cv-role {
-    font-size: 9.5pt;
-    margin-top: 3px;
-  }
-
-  .cv-contact-list {
-    font-size: 8.5pt;
-    text-transform: none;
-    gap: 3px;
-  }
-
-  .cv-section {
-    padding: 15px 0;
-    border-bottom: 1px solid #dcdcd8;
-  }
-
-  .cv-section:last-child {
-    border-bottom: none;
-  }
+  .cv-section { padding: 15px 0; border-bottom: 1px solid #dcdcd8; }
+  .cv-section:last-child { border-bottom: none; }
 
   .cv-sec-title {
     font-size: 9.5pt;
@@ -1290,22 +1654,10 @@ button {
     page-break-inside: avoid;
   }
 
-  .cv-date {
-    font-size: 8.2pt;
-  }
-
-  .cv-entry-title {
-    font-size: 10pt;
-  }
-
-  .cv-entry-sub {
-    font-size: 9pt;
-  }
-
-  .cv-entry-desc {
-    font-size: 9.2pt;
-    margin-top: 3px;
-  }
+  .cv-date { font-size: 8.2pt; }
+  .cv-entry-title { font-size: 10pt; }
+  .cv-entry-sub { font-size: 9pt; }
+  .cv-entry-desc { font-size: 9.2pt; margin-top: 3px; }
 
   .cv-two-col {
     grid-template-columns: 1fr 1fr;
@@ -1335,13 +1687,27 @@ button {
     page-break-inside: avoid;
   }
 
-  .tick {
-    width: 13px;
-    height: 3.5px;
-    background: #e2e2de;
+  .tick { width: 13px; height: 3.5px; background: #e2e2de; }
+  .tick.filled { background: #161616; }
+
+  /* --- Portfolio A4 Orizzontale --- */
+  .pf-book-stage {
+    background: #ffffff;
+    padding: 0;
+    gap: 0;
   }
 
-  .tick.filled {
-    background: #161616;
+  .pf-sheet {
+    width: 297mm;
+    height: 209mm;
+    box-shadow: none;
+    margin: 0;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .pf-sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
   }
 }
