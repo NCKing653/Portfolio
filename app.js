@@ -26,12 +26,26 @@
     parent.appendChild(ph);
   };
 
+  function setDynamicPrintOrientation(isLandscape) {
+    let styleTag = document.getElementById("dynamic-page-size");
+    if (isLandscape) {
+      if (!styleTag) {
+        styleTag = document.createElement("style");
+        styleTag.id = "dynamic-page-size";
+        document.head.appendChild(styleTag);
+      }
+      styleTag.textContent = "@media print { @page { size: A4 landscape; margin: 0; } }";
+    } else if (styleTag) {
+      styleTag.remove();
+    }
+  }
+
   function parseHash() {
     const hash = window.location.hash.replace(/^#/, "") || "home";
     if (hash.startsWith("project/")) {
       state.route = "project";
       state.projectId = hash.replace("project/", "");
-    } else if (["home", "portfolio", "cv"].includes(hash)) {
+    } else if (["home", "portfolio", "cv", "print-portfolio"].includes(hash)) {
       state.route = hash;
       state.projectId = null;
     } else {
@@ -408,6 +422,189 @@
       </section>`;
   }
 
+  /* ---------- GENERATORE PORTFOLIO PDF A4 ORIZZONTALE ---------- */
+  function renderPrintPortfolio() {
+    const s = SITE_DATA.ui[state.lang];
+    const p = SITE_DATA.profile;
+    const cv = SITE_DATA.cv;
+    const isIt = state.lang === "it";
+
+    let pageCounter = 2;
+
+    const projectSheetsHtml = SITE_DATA.projects.map((proj) => {
+      pageCounter += 1;
+      const introPageNum = String(pageCounter).padStart(2, "0");
+
+      const introSheet = `
+        <section class="pf-sheet">
+          <div class="pf-proj-intro">
+            <div class="pf-proj-side" style="background-color:${proj.color};">
+              <div>
+                <div class="pf-proj-num">${proj.num}</div>
+                <h2 class="pf-proj-title">${t(proj.title)}</h2>
+                <div class="pf-proj-specs">
+                  <div><strong>${s.specPlace}:</strong> ${proj.location}</div>
+                  <div><strong>${s.specYear}:</strong> ${proj.year}</div>
+                  <div><strong>${s.specType}:</strong> ${t(proj.typology)}</div>
+                  <div><strong>${s.specCourse}:</strong> ${t(proj.course)}</div>
+                  <div><strong>${s.specSoftware}:</strong> ${proj.software}</div>
+                </div>
+                <p class="pf-proj-summary">${t(proj.summary)}</p>
+              </div>
+              <div class="pf-proj-tags">
+                ${t(proj.keywords).map((kw) => `<span>${kw}</span>`).join("")}
+              </div>
+            </div>
+            <div class="pf-proj-hero-pane">
+              <div class="pf-hero-img-box">
+                <img src="${proj.cover}" alt="${esc(t(proj.title))}" />
+              </div>
+              <div class="pf-sheet-footer">
+                <span>${proj.num} · ${t(proj.title)}</span>
+                <span>${introPageNum}</span>
+              </div>
+            </div>
+          </div>
+        </section>`;
+
+      const plates = [];
+      if (proj.compare) {
+        plates.push({ src: proj.compare.before, caption: `${s.beforeLabel} — ${t(proj.title)}` });
+        plates.push({ src: proj.compare.after, caption: `${s.afterLabel} — ${t(proj.title)}` });
+      }
+      proj.gallery.forEach((g) => {
+        if (g.src !== proj.cover && (!proj.compare || (g.src !== proj.compare.before && g.src !== proj.compare.after))) {
+          plates.push({ src: g.src, caption: t(g.caption) });
+        }
+      });
+
+      const plateSheets = [];
+      for (let i = 0; i < plates.length; i += 4) {
+        pageCounter += 1;
+        const pNum = String(pageCounter).padStart(2, "0");
+        const chunk = plates.slice(i, i + 4);
+        const gridClass = chunk.length === 1 ? "count-1" : chunk.length === 2 ? "count-2" : "";
+
+        plateSheets.push(`
+          <section class="pf-sheet pf-plates-sheet">
+            <div class="pf-sheet-header">
+              <strong>${proj.num} — ${t(proj.title)}</strong>
+              <span>${s.platesTitle}</span>
+            </div>
+            <div class="pf-plates-grid ${gridClass}">
+              ${chunk.map((item) => `
+                <figure class="pf-plate-cell">
+                  <div class="pf-plate-frame">
+                    <img src="${item.src}" alt="${esc(item.caption)}" />
+                  </div>
+                  <figcaption class="pf-plate-cap">${item.caption}</figcaption>
+                </figure>`).join("")}
+            </div>
+            <div class="pf-sheet-footer">
+              <span>${p.name} · Portfolio 2026</span>
+              <span>${pNum}</span>
+            </div>
+          </section>`);
+      }
+
+      return introSheet + plateSheets.join("");
+    }).join("");
+
+    appEl.innerHTML = `
+      <div class="pf-book-toolbar">
+        <div class="container pf-book-toolbar-inner">
+          <div>
+            <p class="mono" style="color:var(--muted)">${isIt ? "ANTEPRIMA ESPORTAZIONE PDF · A4 ORIZZONTALE" : "PDF EXPORT PREVIEW · A4 LANDSCAPE"}</p>
+            <strong style="font-size:0.95rem;">${isIt ? "Attiva 'Grafica di sfondo' e disattiva 'Intestazioni e piè di pagina' nella finestra di stampa." : "Enable 'Background graphics' and disable 'Headers and footers' in the print dialog."}</strong>
+          </div>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <a href="#portfolio" class="btn btn-outline" data-route="portfolio">${s.backToPortfolio}</a>
+            <button class="btn btn-primary" id="save-portfolio-pdf" type="button">↓ ${isIt ? "Salva Portfolio PDF (A4 Orizzontale)" : "Save Portfolio PDF (A4 Landscape)"}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf-book-stage">
+        <!-- PAGINA 1: COPERTINA -->
+        <section class="pf-sheet pf-cover">
+          <div class="pf-corners">
+            <span>2026</span>
+            <span>UNIPG</span>
+          </div>
+          <div class="pf-cover-center">
+            <h1 class="pf-cover-title">PORTFOLIO</h1>
+            <div class="pf-cover-line"></div>
+            <p class="pf-cover-sub">${isIt ? "Ingegneria Edile-Architettura · Opere Selezionate" : "Building Engineering & Architecture · Selected Works"}</p>
+          </div>
+          <div class="pf-corners">
+            <span>NICCOLÒ CAROTENUTO</span>
+            <span class="pf-dot"></span>
+          </div>
+        </section>
+
+        <!-- PAGINA 2: PROFILO & INDICE -->
+        <section class="pf-sheet">
+          <div class="pf-index-sheet">
+            <div class="pf-index-left">
+              <div>
+                <div class="pf-index-photo">
+                  <img src="${p.photo}" alt="${esc(p.name)}"
+                       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                  <div class="profile-monogram" style="display:none;"><span class="initials">NC</span></div>
+                </div>
+                <p class="pf-index-bio">${t(cv.bio)}</p>
+              </div>
+              <div class="pf-index-contacts">
+                <div><strong>${p.name}</strong></div>
+                <div>${p.email}</div>
+                <div>${p.phone}</div>
+                <div>${p.location}</div>
+                <div style="margin-top:2mm; color:#666;">${t(p.university)}</div>
+              </div>
+            </div>
+
+            <div class="pf-index-right">
+              <div class="pf-index-kicker">${isIt ? "INDICE DEI PROGETTI" : "CONTENTS"}</div>
+              <div class="pf-toc-list">
+                ${SITE_DATA.projects.map((proj) => `
+                  <div class="pf-toc-row">
+                    <span class="pf-toc-num">${proj.num}</span>
+                    <span class="pf-toc-swatch" style="background:${proj.color};"></span>
+                    <div>
+                      <div class="pf-toc-title">${t(proj.title)}</div>
+                      <div class="pf-toc-sub">${t(proj.typology)} · ${proj.location}</div>
+                    </div>
+                    <span class="pf-toc-year">${proj.year}</span>
+                  </div>`).join("")}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROGETTI 01–10 -->
+        ${projectSheetsHtml}
+
+        <!-- RETRO COPERTINA -->
+        <section class="pf-sheet pf-cover">
+          <div class="pf-corners">
+            <span>2026</span>
+            <span>UNIPG</span>
+          </div>
+          <div class="pf-cover-center">
+            <p class="pf-cover-sub" style="color:#161616; font-size:10pt;">${p.email} · ${p.phone}</p>
+            <div class="pf-cover-line"></div>
+            <p class="pf-cover-sub">${t(p.university)}</p>
+          </div>
+          <div class="pf-corners">
+            <span>NICCOLÒ CAROTENUTO</span>
+            <span class="pf-dot"></span>
+          </div>
+        </section>
+      </div>`;
+
+    document.getElementById("save-portfolio-pdf").addEventListener("click", () => window.print());
+  }
+
   function initBeforeAfterSlider() {
     const slider = document.getElementById("ba-slider");
     const after = document.getElementById("ba-after");
@@ -453,10 +650,13 @@
   function render() {
     parseHash();
     updateChromeText();
+    setDynamicPrintOrientation(state.route === "print-portfolio");
+
     if (state.route === "home") renderHome();
     else if (state.route === "portfolio") renderPortfolio();
     else if (state.route === "project") renderProjectDetail();
     else if (state.route === "cv") renderCV();
+    else if (state.route === "print-portfolio") renderPrintPortfolio();
   }
 
   document.addEventListener("click", (e) => {
