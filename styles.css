@@ -450,7 +450,6 @@ button {
   overflow: hidden;
 }
 
-/* Architectural Placeholder when image not yet exported */
 .img-placeholder {
   width: 100%;
   height: 100%;
@@ -702,7 +701,6 @@ button {
   border: 1px solid rgba(255, 255, 255, 0.38);
 }
 
-/* Project Gallery & Before/After Slider */
 .project-content {
   padding: clamp(3rem, 6vw, 5rem) 0;
 }
@@ -921,12 +919,15 @@ button {
   font-size: 1rem;
 }
 
+/* Email e contatti in minuscolo pulito (non maiuscolo!) */
 .cv-contact-list {
   text-align: right;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
+  text-transform: none;
+  letter-spacing: 0.02em;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.28rem;
 }
 
 .cv-section {
@@ -989,7 +990,6 @@ button {
   gap: 2.5rem 3.5rem;
 }
 
-/* Minimal Architectural Skill Indicators (5 ticks) */
 .skill-group {
   margin-bottom: 1.6rem;
 }
@@ -1193,18 +1193,25 @@ button {
   }
 }
 
-/* ---------------- STAMPA PDF A4 AUTOMATICA ---------------- */
+/* =========================================================
+   STAMPA / ESPORTAZIONE PDF A4 OTTIMIZZATA (ZERO TAGLI)
+   ========================================================= */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 12mm 14mm;
+    margin: 15mm 16mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   body {
     background: #ffffff;
-    color: #000000;
-    font-size: 9.5pt;
-    line-height: 1.38;
+    color: #161616;
+    font-size: 10pt;
+    line-height: 1.48;
   }
 
   .site-header,
@@ -1226,18 +1233,115 @@ button {
   .cv-sheet {
     border: none;
     padding: 0;
+    background: #ffffff;
   }
 
   .cv-header {
-    grid-template-columns: 88px 1fr auto;
-    gap: 14px;
-    padding-bottom: 12px;
+    grid-template-columns: 92px 1fr auto;
+    gap: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1.5px solid #161616;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
-  .cv-name { font-size: 20pt; }
-  .cv-section { padding: 11px 0; }
-  .cv-sec-title { font-size: 9pt; margin-bottom: 8px; }
-  .cv-entry { grid-template-columns: 110px 1fr; gap: 10px; margin-bottom: 8px; }
-  .cv-two-col { gap: 18px; }
-  .tick { width: 12px; height: 3.5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cv-header .profile-frame {
+    width: 92px;
+  }
+
+  .cv-name {
+    font-size: 21pt;
+    line-height: 1.05;
+  }
+
+  .cv-role {
+    font-size: 9.5pt;
+    margin-top: 3px;
+  }
+
+  .cv-contact-list {
+    font-size: 8.5pt;
+    text-transform: none;
+    gap: 3px;
+  }
+
+  .cv-section {
+    padding: 15px 0;
+    border-bottom: 1px solid #dcdcd8;
+  }
+
+  .cv-section:last-child {
+    border-bottom: none;
+  }
+
+  .cv-sec-title {
+    font-size: 9.5pt;
+    letter-spacing: 0.12em;
+    margin-bottom: 10px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .cv-entry {
+    grid-template-columns: 120px 1fr;
+    gap: 14px;
+    margin-bottom: 12px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-date {
+    font-size: 8.2pt;
+  }
+
+  .cv-entry-title {
+    font-size: 10pt;
+  }
+
+  .cv-entry-sub {
+    font-size: 9pt;
+  }
+
+  .cv-entry-desc {
+    font-size: 9.2pt;
+    margin-top: 3px;
+  }
+
+  .cv-two-col {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .skill-group {
+    margin-bottom: 14px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .skill-group-title {
+    font-size: 8pt;
+    margin-bottom: 6px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .skill-row,
+  .lang-row {
+    font-size: 9pt;
+    padding: 4px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .tick {
+    width: 13px;
+    height: 3.5px;
+    background: #e2e2de;
+  }
+
+  .tick.filled {
+    background: #161616;
+  }
 }
