@@ -1078,9 +1078,9 @@ button {
   flex-direction: column;
 }
 
-/* Copertina & Retro */
+/* Pagina 1 & Retro Copertina */
 .pf-cover {
-  padding: 16mm 18mm;
+  padding: 18mm 22mm;
   justify-content: space-between;
 }
 
@@ -1132,94 +1132,152 @@ button {
   display: inline-block;
 }
 
-/* Pagina Profilo + Indice */
-.pf-index-sheet {
-  padding: 16mm 18mm;
-  display: grid;
-  grid-template-columns: 102mm 1fr;
-  gap: 16mm;
-  height: 100%;
-}
-
-.pf-index-left {
-  display: flex;
-  flex-direction: column;
+/* Pagina 2: Profilo & Contatti (ampi margini bianchi) */
+.pf-about-sheet {
+  padding: 20mm 26mm;
   justify-content: space-between;
-  border-right: 1px solid #e4e4e2;
-  padding-right: 12mm;
 }
 
-.pf-index-photo {
-  width: 38mm;
+.pf-about-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12mm;
+}
+
+.pf-about-kicker {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+  letter-spacing: 0.18em;
+  color: #666666;
+  text-transform: uppercase;
+}
+
+.pf-about-contacts {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 8.8pt;
+  line-height: 1.75;
+  color: #333333;
+}
+
+.pf-about-contacts-title {
+  font-family: var(--font-display);
+  font-size: 10pt;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #161616;
+  margin-bottom: 2.5mm;
+}
+
+.pf-about-bottom {
+  display: grid;
+  grid-template-columns: 48mm 1fr;
+  gap: 16mm;
+  align-items: end;
+}
+
+.pf-about-photo {
+  width: 48mm;
   aspect-ratio: 4 / 5;
-  background: #f0f0ec;
+  background: #f2f2ee;
   border: 1px solid #e4e4e2;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 6mm;
 }
 
-.pf-index-photo img {
+.pf-about-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.pf-index-bio {
-  font-size: 9.2pt;
-  line-height: 1.55;
-  color: #333333;
+.pf-about-text-wrap {
+  max-width: 160mm;
 }
 
-.pf-index-contacts {
+.pf-about-name {
+  font-family: var(--font-display);
+  font-size: 17pt;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1.5mm;
+}
+
+.pf-about-role {
   font-family: var(--font-mono);
-  font-size: 8.5pt;
-  line-height: 1.65;
-  color: #333333;
-  border-top: 1px solid #e4e4e2;
-  padding-top: 5mm;
-}
-
-.pf-index-right {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.pf-index-kicker {
-  font-family: var(--font-mono);
-  font-size: 9pt;
-  letter-spacing: 0.16em;
+  font-size: 8.2pt;
   color: #666666;
-  margin-bottom: 7mm;
+  margin-bottom: 6mm;
 }
 
-.pf-toc-list {
+.pf-about-bio {
+  font-size: 10.2pt;
+  line-height: 1.72;
+  color: #2b2b2b;
+}
+
+/* Pagina 3: Indice dedicato con ampi margini bianchi e 2 colonne */
+.pf-toc-sheet {
+  padding: 20mm 26mm 18mm;
+  justify-content: space-between;
+}
+
+.pf-toc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid #e4e4e2;
+  padding-bottom: 4mm;
+}
+
+.pf-toc-heading {
+  font-family: var(--font-display);
+  font-size: 13pt;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #161616;
+}
+
+.pf-toc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8mm 18mm;
+  margin: auto 0;
+  padding: 6mm 0;
+}
+
+.pf-toc-col {
   display: flex;
   flex-direction: column;
-  gap: 3.4mm;
+  gap: 5.5mm;
 }
 
 .pf-toc-row {
   display: grid;
-  grid-template-columns: 10mm 5mm 1fr auto;
-  align-items: center;
+  grid-template-columns: 11mm 4mm 1fr auto;
+  align-items: start;
   gap: 3.5mm;
-  padding-bottom: 2.5mm;
+  padding-bottom: 4.5mm;
   border-bottom: 1px solid #efefeb;
 }
 
 .pf-toc-num {
   font-family: var(--font-display);
-  font-size: 13pt;
+  font-size: 15pt;
   font-weight: 500;
+  line-height: 1.05;
 }
 
 .pf-toc-swatch {
   width: 3.5mm;
   height: 3.5mm;
+  margin-top: 1.6mm;
   display: inline-block;
 }
 
@@ -1229,17 +1287,20 @@ button {
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.03em;
+  line-height: 1.25;
 }
 
 .pf-toc-sub {
-  font-size: 8pt;
+  font-size: 8.2pt;
   color: #666666;
+  margin-top: 1mm;
 }
 
 .pf-toc-year {
   font-family: var(--font-mono);
-  font-size: 8pt;
-  color: #666666;
+  font-size: 7.8pt;
+  color: #777777;
+  padding-top: 0.8mm;
 }
 
 /* Pagina Intro Progetto (Colonna colorata + Copertina) */
