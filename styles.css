@@ -1,4 +1,3 @@
-```css
 /* =========================================================
    STILE ARCHITETTONICO SWISS MINIMAL — NICCOLÒ CAROTENUTO
    ========================================================= */
@@ -3409,4 +3408,3 @@ const SITE_DATA = {
   window.addEventListener("hashchange", render);
   render();
 })();
-```
