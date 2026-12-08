@@ -423,13 +423,26 @@
   }
 
   /* ---------- GENERATORE PORTFOLIO PDF A4 ORIZZONTALE ---------- */
+  function renderTocRow(proj) {
+    return `
+      <div class="pf-toc-row">
+        <span class="pf-toc-num">${proj.num}</span>
+        <span class="pf-toc-swatch" style="background:${proj.color};"></span>
+        <div>
+          <div class="pf-toc-title">${t(proj.title)}</div>
+          <div class="pf-toc-sub">${t(proj.typology)} · ${proj.location}</div>
+        </div>
+        <span class="pf-toc-year">${proj.year}</span>
+      </div>`;
+  }
+
   function renderPrintPortfolio() {
     const s = SITE_DATA.ui[state.lang];
     const p = SITE_DATA.profile;
     const cv = SITE_DATA.cv;
     const isIt = state.lang === "it";
 
-    let pageCounter = 2;
+    let pageCounter = 3;
 
     const projectSheetsHtml = SITE_DATA.projects.map((proj) => {
       pageCounter += 1;
@@ -510,6 +523,9 @@
       return introSheet + plateSheets.join("");
     }).join("");
 
+    const leftToc = SITE_DATA.projects.slice(0, 5);
+    const rightToc = SITE_DATA.projects.slice(5);
+
     appEl.innerHTML = `
       <div class="pf-book-toolbar">
         <div class="container pf-book-toolbar-inner">
@@ -542,42 +558,47 @@
           </div>
         </section>
 
-        <!-- PAGINA 2: PROFILO & INDICE -->
-        <section class="pf-sheet">
-          <div class="pf-index-sheet">
-            <div class="pf-index-left">
-              <div>
-                <div class="pf-index-photo">
-                  <img src="${p.photo}" alt="${esc(p.name)}"
-                       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                  <div class="profile-monogram" style="display:none;"><span class="initials">NC</span></div>
-                </div>
-                <p class="pf-index-bio">${t(cv.bio)}</p>
-              </div>
-              <div class="pf-index-contacts">
-                <div><strong>${p.name}</strong></div>
-                <div>${p.email}</div>
-                <div>${p.phone}</div>
-                <div>${p.location}</div>
-                <div style="margin-top:2mm; color:#666;">${t(p.university)}</div>
-              </div>
+        <!-- PAGINA 2: PROFILO & CONTATTI -->
+        <section class="pf-sheet pf-about-sheet">
+          <div class="pf-about-top">
+            <span class="pf-about-kicker">${isIt ? "PROFILO" : "ABOUT ME"}</span>
+            <div class="pf-about-contacts">
+              <div class="pf-about-contacts-title">${isIt ? "CONTATTI" : "CONTACT INFO"}</div>
+              <div>${p.email}</div>
+              <div>${p.phone}</div>
+              <div>${p.location}</div>
             </div>
+          </div>
 
-            <div class="pf-index-right">
-              <div class="pf-index-kicker">${isIt ? "INDICE DEI PROGETTI" : "CONTENTS"}</div>
-              <div class="pf-toc-list">
-                ${SITE_DATA.projects.map((proj) => `
-                  <div class="pf-toc-row">
-                    <span class="pf-toc-num">${proj.num}</span>
-                    <span class="pf-toc-swatch" style="background:${proj.color};"></span>
-                    <div>
-                      <div class="pf-toc-title">${t(proj.title)}</div>
-                      <div class="pf-toc-sub">${t(proj.typology)} · ${proj.location}</div>
-                    </div>
-                    <span class="pf-toc-year">${proj.year}</span>
-                  </div>`).join("")}
-              </div>
+          <div class="pf-about-bottom">
+            <div class="pf-about-photo">
+              <img src="${p.photo}" alt="${esc(p.name)}"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="profile-monogram" style="display:none;"><span class="initials">NC</span></div>
             </div>
+            <div class="pf-about-text-wrap">
+              <div class="pf-about-name">${p.name}</div>
+              <div class="pf-about-role">${t(p.university)}</div>
+              <p class="pf-about-bio">${t(cv.bio)}</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGINA 3: INDICE DEDICATO -->
+        <section class="pf-sheet pf-toc-sheet">
+          <div class="pf-toc-header">
+            <span class="pf-toc-heading">${isIt ? "INDICE" : "CONTENTS"}</span>
+            <span class="mono" style="color:#666666;">01 — 10</span>
+          </div>
+
+          <div class="pf-toc-grid">
+            <div class="pf-toc-col">${leftToc.map(renderTocRow).join("")}</div>
+            <div class="pf-toc-col">${rightToc.map(renderTocRow).join("")}</div>
+          </div>
+
+          <div class="pf-sheet-footer">
+            <span>${p.name} · Portfolio 2026</span>
+            <span>03</span>
           </div>
         </section>
 
@@ -591,7 +612,7 @@
             <span>UNIPG</span>
           </div>
           <div class="pf-cover-center">
-            <p class="pf-cover-sub" style="color:#161616; font-size:10pt;">${p.email} · ${p.phone}</p>
+            <p class="pf-cover-sub" style="color:#161616; font-size:10pt; text-transform:none; letter-spacing:0.06em;">${p.email} · ${p.phone}</p>
             <div class="pf-cover-line"></div>
             <p class="pf-cover-sub">${t(p.university)}</p>
           </div>
