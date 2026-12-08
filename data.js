@@ -43,7 +43,7 @@ const SITE_DATA = {
       platesTitle: "Tavole, Schizzi & Render",
       clickZoom: "Clicca sulle tavole per ingrandire",
       zoomBadge: "ZOOM +",
-      printCv: "Scarica CV (PDF)",
+      printCv: "Scarica CV (PDF) ↗",
       cvBadge: "CURRICULUM VITAE",
       footerRole: "Ingegneria Edile-Architettura — UNIPG",
       specPlace: "Luogo",
@@ -103,7 +103,7 @@ const SITE_DATA = {
       platesTitle: "Drawings, Sketches & Renders",
       clickZoom: "Click any plate to enlarge",
       zoomBadge: "ZOOM +",
-      printCv: "Download CV (PDF)",
+      printCv: "Download CV (PDF) ↗",
       cvBadge: "CURRICULUM VITAE",
       footerRole: "Building Engineering & Architecture — UNIPG",
       specPlace: "Location",
@@ -135,6 +135,10 @@ const SITE_DATA = {
   },
 
   cv: {
+    pdf: {
+      it: "pdf/cv-it.pdf",
+      en: "pdf/cv-en.pdf"
+    },
     bio: {
       it: "Sono curioso per natura, verso tutto ciò che ruota intorno al mio percorso di studi e anche ben oltre: questa attitudine alimenta idee originali e mi aiuta a comprendere meglio le persone e i luoghi. Il corso di laurea in Ingegneria Edile-Architettura mi sta permettendo di fondere il lato più immaginativo e poetico con quello razionale e costruttivo. Nutro una profonda passione per il disegno a mano, anche tecnico: sapere che dietro ogni tratto esiste un ragionamento conferisce al disegno un valore inestimabile.",
       en: "I am naturally curious about everything both within and beyond my field of study—an attitude that sparks original ideas and helps me connect deeply with people and places. Studying Building Engineering and Architecture allows me to merge my imaginative side with structural rationality. I am deeply passionate about hand drawing, including technical drafting: knowing that every line carries an underlying reasoning gives drawing an invaluable meaning."
