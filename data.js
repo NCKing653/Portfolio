@@ -5,6 +5,10 @@ const SITE_DATA = {
     phone: "+39 391 148 3926",
     location: "Deruta (PG), Italia",
     photo: "img/profile.jpg",
+    portfolioPdf: {
+      it: "pdf/portfolio-it.pdf",
+      en: "pdf/portfolio-en.pdf"
+    },
     university: {
       it: "Università degli Studi di Perugia · Dipartimento di Ingegneria Civile e Ambientale",
       en: "University of Perugia · Department of Civil and Environmental Engineering"
@@ -32,6 +36,7 @@ const SITE_DATA = {
       readFullCv: "Apri CV completo →",
       portfolioKicker: "ARCHIVIO COMPLETO · 2021—2026",
       portfolioTitle: "Portfolio",
+      downloadPortfolio: "Scarica Portfolio (PDF) ↗",
       backToPortfolio: "← Torna al Portfolio",
       prevProject: "← Progetto precedente",
       nextProject: "Progetto successivo →",
@@ -92,6 +97,7 @@ const SITE_DATA = {
       readFullCv: "Full Curriculum Vitae →",
       portfolioKicker: "SELECTED ARCHIVE · 2021—2026",
       portfolioTitle: "Portfolio",
+      downloadPortfolio: "Download Portfolio (PDF) ↗",
       backToPortfolio: "← Back to Portfolio",
       prevProject: "← Previous project",
       nextProject: "Next project →",
