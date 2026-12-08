@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram Carousel 4:5 — Niccolò Carotenuto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #deddd8;
+      color: #161616;
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Barra comandi (sparisce nel PDF) */
+    .ig-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e2de;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .ig-toolbar-text {
+      font-size: 0.9rem;
+      color: #444;
+    }
+
+    .ig-toolbar-text strong {
+      display: block;
+      color: #161616;
+      font-family: var(--font-display);
+      font-size: 1rem;
+    }
+
+    .ig-btn {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.8rem 1.4rem;
+      background: #161616;
+      color: #ffffff;
+      border: 1px solid #161616;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .ig-btn.outline {
+      background: transparent;
+      color: #161616;
+    }
+
+    .ig-stage {
+      padding: 2.5rem 1.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    /* SLIDE ESATTA 4:5 (216mm x 269.4mm -> 1080 x 1350 px) */
+    .ig-slide {
+      width: 216mm;
+      height: 269.4mm;
+      background: #f5f4f0;
+      color: #161616;
+      padding: 14mm 15mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.14);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 8.5pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .slide-top,
+    .slide-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 8.2pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    .slide-bottom {
+      padding-top: 4mm;
+      border-top: 1px solid rgba(22, 22, 22, 0.15);
+    }
+
+    .slide-dark .slide-bottom,
+    .slide-color .slide-bottom {
+      border-top-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* ---------------- SLIDE 1: BROWSER MOCKUP HOME ---------------- */
+    .s1-title {
+      font-family: var(--font-display);
+      font-size: 32pt;
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin-top: 4mm;
+    }
+
+    .s1-sub {
+      font-size: 11pt;
+      color: #555;
+      margin-top: 3mm;
+      max-width: 145mm;
+    }
+
+    .browser-mockup {
+      background: #ffffff;
+      border: 1px solid #d8d8d4;
+      border-radius: 3mm;
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1);
+      margin: 7mm 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .browser-bar {
+      height: 9mm;
+      background: #f0f0ec;
+      border-bottom: 1px solid #e2e2de;
+      padding: 0 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .browser-dots { display: flex; gap: 1.8mm; }
+    .browser-dots span {
+      width: 2.4mm;
+      height: 2.4mm;
+      border-radius: 50%;
+      background: #c8c8c4;
+    }
+
+    .browser-url {
+      font-family: var(--font-mono);
+      font-size: 7pt;
+      color: #666;
+      background: #ffffff;
+      padding: 1mm 6mm;
+      border: 1px solid #e2e2de;
+      border-radius: 1.5mm;
+    }
+
+    .browser-body {
+      padding: 6mm 7mm;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #fafafa;
+    }
+
+    .mini-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 3.5mm;
+      border-bottom: 1px solid #e6e6e2;
+      font-family: var(--font-mono);
+      font-size: 6.5pt;
+      letter-spacing: 0.08em;
+    }
+
+    .mini-hero {
+      padding: 5mm 0 4mm;
+      border-bottom: 1px solid #e6e6e2;
+    }
+
+    .mini-hero h2 {
+      font-family: var(--font-display);
+      font-size: 22pt;
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+    }
+
+    .mini-hero p {
+      font-size: 8pt;
+      color: #666;
+      margin-top: 2mm;
+    }
+
+    .mini-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5mm;
+      padding-top: 4.5mm;
+      flex: 1;
+    }
+
+    .mini-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5mm;
+    }
+
+    .mini-card-img {
+      flex: 1;
+      min-height: 0;
+      border: 1px solid #e4e4e0;
+      overflow: hidden;
+      background: #eee;
+    }
+
+    .mini-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .mini-card-label {
+      font-family: var(--font-display);
+      font-size: 8.5pt;
+      font-weight: 500;
+    }
+
+    .mini-card-meta {
+      font-family: var(--font-mono);
+      font-size: 6.2pt;
+      color: #666;
+    }
+
+    /* ---------------- SLIDE 2: FOCUS PROGETTO COLORATO ---------------- */
+    .slide-color {
+      background: #6E7B71;
+      color: #ffffff;
+    }
+
+    .s2-head { margin-top: 3mm; }
+
+    .s2-num {
+      font-family: var(--font-display);
+      font-size: 26pt;
+      line-height: 1;
+      opacity: 0.85;
+    }
+
+    .s2-title {
+      font-family: var(--font-display);
+      font-size: 30pt;
+      font-weight: 500;
+      text-transform: uppercase;
+      line-height: 1.04;
+      margin-top: 1.5mm;
+    }
+
+    .s2-desc {
+      font-size: 10pt;
+      line-height: 1.5;
+      opacity: 0.92;
+      margin-top: 3mm;
+      max-width: 165mm;
+    }
+
+    .s2-gallery {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1.35fr 1fr;
+      gap: 4mm;
+      margin: 6mm 0;
+    }
+
+    .s2-box {
+      background: #ffffff;
+      padding: 2mm;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .s2-box.wide { grid-column: 1 / -1; }
+
+    .s2-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .s2-box.contain img { object-fit: contain; }
+
+    /* ---------------- SLIDE 3: RESTAURO PRIMA / DOPO ---------------- */
+    .s3-accent-strip {
+      background: #8E5A46;
+      color: #ffffff;
+      padding: 6mm 7mm;
+      margin: 4mm 0 5mm;
+    }
+
+    .s3-accent-strip h2 {
+      font-family: var(--font-display);
+      font-size: 24pt;
+      font-weight: 500;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .s3-accent-strip p {
+      font-size: 9.2pt;
+      opacity: 0.92;
+      margin-top: 2mm;
+    }
+
+    .s3-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4mm;
+      height: 82mm;
+    }
+
+    .s3-frame {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid #dcdcd8;
+      overflow: hidden;
+    }
+
+    .s3-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .s3-badge {
+      position: absolute;
+      left: 3mm;
+      bottom: 3mm;
+      background: rgba(22, 22, 22, 0.85);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 7pt;
+      padding: 1.2mm 2.8mm;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .s3-detail {
+      flex: 1;
+      min-height: 0;
+      margin: 4mm 0 5mm;
+      background: #ffffff;
+      border: 1px solid #dcdcd8;
+      padding: 3mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .s3-detail img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    /* ---------------- SLIDE 4: TRITTICO OPERE ---------------- */
+    .s4-title {
+      font-family: var(--font-display);
+      font-size: 25pt;
+      font-weight: 500;
+      line-height: 1.08;
+      margin: 3mm 0 5mm;
+    }
+
+    .s4-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1.2fr 1fr;
+      gap: 5mm;
+      margin-bottom: 5mm;
+    }
+
+    .s4-card {
+      background: #ffffff;
+      border: 1px solid #e2e2de;
+      padding: 3mm;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5mm;
+      min-height: 0;
+    }
+
+    .s4-card.wide { grid-column: 1 / -1; }
+
+    .s4-img {
+      flex: 1;
+      min-height: 0;
+      background: #f5f5f2;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .s4-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .s4-img.contain img { object-fit: contain; }
+
+    .s4-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 7.2pt;
+      color: #444;
+    }
+
+    .s4-cap strong {
+      font-family: var(--font-display);
+      font-size: 9.5pt;
+      color: #161616;
+      text-transform: uppercase;
+    }
+
+    /* ---------------- SLIDE 5: DARK CRAFT SPOTLIGHT ---------------- */
+    .slide-dark {
+      background: #1f1f1d;
+      color: #f5f4f0;
+    }
+
+    .s5-quote {
+      font-family: var(--font-display);
+      font-size: 24pt;
+      font-weight: 400;
+      line-height: 1.15;
+      margin: 4mm 0 2mm;
+    }
+
+    .s5-sub {
+      font-size: 9.5pt;
+      color: #b8b8b2;
+      margin-bottom: 6mm;
+    }
+
+    .s5-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1.15fr;
+      gap: 4.5mm;
+      margin-bottom: 5mm;
+    }
+
+    .s5-card {
+      background: #2b2b28;
+      border: 1px solid #3a3a36;
+      padding: 2.5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+      min-height: 0;
+    }
+
+    .s5-card.wide { grid-column: 1 / -1; }
+
+    .s5-img {
+      flex: 1;
+      min-height: 0;
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .s5-img.dark-bg { background: #141413; }
+
+    .s5-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .s5-img.cover img { object-fit: cover; }
+
+    .s5-cap {
+      font-family: var(--font-mono);
+      font-size: 7pt;
+      color: #cfcfc9;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ---------------- SLIDE 6: MOBILE + CV + LINK IN BIO ---------------- */
+    .s6-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8mm;
+      padding: 4mm 0;
+    }
+
+    .phone-mockup {
+      width: 82mm;
+      height: 146mm;
+      background: #161616;
+      border-radius: 9mm;
+      padding: 3.2mm;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.18);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-screen {
+      flex: 1;
+      background: #fafafa;
+      border-radius: 6.5mm;
+      overflow: hidden;
+      padding: 5mm 4.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .phone-notch {
+      width: 22mm;
+      height: 3.5mm;
+      background: #161616;
+      border-radius: 3mm;
+      margin: 0 auto 3.5mm;
+    }
+
+    .phone-head {
+      border-bottom: 1px solid #e4e4e0;
+      padding-bottom: 3mm;
+    }
+
+    .phone-head h3 {
+      font-family: var(--font-display);
+      font-size: 13pt;
+      font-weight: 600;
+      line-height: 1.05;
+    }
+
+    .phone-head span {
+      font-family: var(--font-mono);
+      font-size: 6pt;
+      color: #666;
+    }
+
+    .phone-img {
+      height: 44mm;
+      margin: 3.5mm 0;
+      border: 1px solid #e4e4e0;
+      overflow: hidden;
+    }
+
+    .phone-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .phone-features {
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+      font-family: var(--font-mono);
+      font-size: 6.5pt;
+      color: #333;
+    }
+
+    .phone-pill {
+      padding: 1.8mm 2.5mm;
+      background: #ffffff;
+      border: 1px solid #e4e4e0;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .phone-cta {
+      margin-top: 3mm;
+      background: #161616;
+      color: #ffffff;
+      text-align: center;
+      padding: 2.5mm;
+      font-family: var(--font-mono);
+      font-size: 6.8pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .s6-cta-block {
+      text-align: center;
+    }
+
+    .s6-cta-block h2 {
+      font-family: var(--font-display);
+      font-size: 27pt;
+      font-weight: 500;
+      line-height: 1.05;
+    }
+
+    .s6-cta-block p {
+      font-size: 10.5pt;
+      color: #555;
+      margin-top: 2.5mm;
+    }
+
+    .s6-badge {
+      display: inline-block;
+      margin-top: 5mm;
+      background: #161616;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 9.5pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 3.2mm 7mm;
+    }
+
+    /* ---------------- STAMPA PDF ESATTA 4:5 ---------------- */
+    @media print {
+      @page {
+        size: 216mm 270mm;
+        margin: 0;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body { background: #ffffff; }
+      .ig-toolbar { display: none !important; }
+      .ig-stage { padding: 0; gap: 0; }
+
+      .ig-slide {
+        width: 216mm;
+        height: 269.4mm;
+        box-shadow: none;
+        margin: 0;
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .ig-slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ig-toolbar">
+    <div class="ig-toolbar-text">
+      <strong>Carosello Instagram 4:5 (6 Slide pronte)</strong>
+      Salva come PDF con Margini: <em>Nessuno</em>, <em>Grafica di sfondo</em> ATTIVA e <em>Intestazioni</em> DISATTIVE, poi converti le 6 pagine in JPG su PDF24!
+    </div>
+    <div style="display:flex; gap:0.75rem;">
+      <a href="index.html" class="ig-btn outline">← Torna al sito</a>
+      <button class="ig-btn" onclick="window.print()" type="button">↓ Salva PDF 4:5 (6 Slide)</button>
+    </div>
+  </div>
+
+  <main class="ig-stage">
+    <!-- SLIDE 1: COPERTINA + MOCKUP HOME -->
+    <section class="ig-slide">
+      <div class="slide-top">
+        <span>PORTFOLIO &amp; CV · 2026</span>
+        <span>01 / 06</span>
+      </div>
+
+      <div>
+        <h1 class="s1-title">NUOVO PORTFOLIO<br>ONLINE.</h1>
+        <p class="s1-sub">Progettazione architettonica, restauro, urbanistica, dettaglio costruttivo e disegno a mano — ora in un unico sito bilingue IT / EN.</p>
+      </div>
+
+      <div class="browser-mockup">
+        <div class="browser-bar">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-url">niccolò carotenuto · portfolio &amp; cv</div>
+          <div style="width:12mm"></div>
+        </div>
+        <div class="browser-body">
+          <div class="mini-nav">
+            <strong>NICCOLÒ CAROTENUTO</strong>
+            <span>HOME · PORTFOLIO · CV · IT/EN</span>
+          </div>
+          <div class="mini-hero">
+            <h2>NICCOLÒ<br>CAROTENUTO</h2>
+            <p>Ingegneria Edile-Architettura — Università degli Studi di Perugia</p>
+          </div>
+          <div class="mini-cards">
+            <div class="mini-card">
+              <div class="mini-card-img"><img src="img/p01/cover.jpg" alt="Tra Terra e Cielo" /></div>
+              <div class="mini-card-meta">01 · 2023–2024 · SANSEPOLCRO</div>
+              <div class="mini-card-label">Tra Terra e Cielo</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-img"><img src="img/p02/after.jpg" alt="Chiesa di San Donato" /></div>
+              <div class="mini-card-meta">02 · 2025–2026 · CORTONA</div>
+              <div class="mini-card-label">Chiesa di San Donato</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-bottom">
+        <span>NICCOLÒ CAROTENUTO · UNIPG</span>
+        <span>SWIPE →</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: FOCUS PROGETTO 01 (TRA TERRA E CIELO) -->
+    <section class="ig-slide slide-color">
+      <div class="slide-top">
+        <span>PROGETTAZIONE ARCHITETTONICA</span>
+        <span>02 / 06</span>
+      </div>
+
+      <div class="s2-head">
+        <div class="s2-num">01</div>
+        <h2 class="s2-title">TRA TERRA E CIELO</h2>
+        <p class="s2-desc">Polo museale e biblioteca ipogea ai margini della Fortezza Medicea di Sansepolcro: tre livelli sotterranei illuminati da un grande cono reticolare vetrato.</p>
+      </div>
+
+      <div class="s2-gallery">
+        <div class="s2-box wide"><img src="img/p01/cover.jpg" alt="Modello Tra Terra e Cielo" /></div>
+        <div class="s2-box"><img src="img/p01/render-int.jpg" alt="Interno sala lettura" /></div>
+        <div class="s2-box contain"><img src="img/p01/section.jpg" alt="Sezione longitudinale" /></div>
+      </div>
+
+      <div class="slide-bottom">
+        <span>SANSEPOLCRO (AR) · 2023–2024</span>
+        <span>PDF COMPLETO SUL SITO ↗</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: FOCUS RESTAURO 02 (PRIMA / DOPO) -->
+    <section class="ig-slide">
+      <div class="slide-top">
+        <span>RESTAURO ARCHITETTONICO</span>
+        <span>03 / 06</span>
+      </div>
+
+      <div class="s3-accent-strip">
+        <h2>02 · CHIESA DI SAN DONATO</h2>
+        <p>Consolidamento strutturale e nuova copertura reversibile in legno lamellare e acciaio Corten A sui ruderi romanici lungo il Cammino di Annibale.</p>
+      </div>
+
+      <div class="s3-compare">
+        <div class="s3-frame">
+          <img src="img/p02/before.jpg" alt="Stato attuale" />
+          <span class="s3-badge">Stato attuale</span>
+        </div>
+        <div class="s3-frame">
+          <img src="img/p02/after.jpg" alt="Progetto" />
+          <span class="s3-badge">Progetto</span>
+        </div>
+      </div>
+
+      <div class="s3-detail">
+        <img src="img/p02/dettaglio.jpg" alt="Dettaglio costruttivo 1:20" />
+      </div>
+
+      <div class="slide-bottom">
+        <span>OSSAIA, CORTONA (AR) · 2025–2026</span>
+        <span>SLIDER INTERATTIVO SUL SITO ↔</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: TRITTICO OPERE -->
+    <section class="ig-slide">
+      <div class="slide-top">
+        <span>OPERE SELEZIONATE · 01—10</span>
+        <span>04 / 06</span>
+      </div>
+
+      <h2 class="s4-title">Tra poetica spaziale<br>e dettaglio costruttivo.</h2>
+
+      <div class="s4-grid">
+        <div class="s4-card wide">
+          <div class="s4-img"><img src="img/p04/cover.jpg" alt="Il Sogno di Francesco - Nuvole" /></div>
+          <div class="s4-cap">
+            <strong>04 · Il Sogno di Francesco · Nuvole</strong>
+            <span>COMPOSIZIONE · 2025–2026</span>
+          </div>
+        </div>
+        <div class="s4-card">
+          <div class="s4-img contain"><img src="img/p03/cover.jpg" alt="Cartiera Sordini" /></div>
+          <div class="s4-cap">
+            <strong>03 · Cartiera Sordini</strong>
+            <span>X-LAM &amp; 1:10</span>
+          </div>
+        </div>
+        <div class="s4-card">
+          <div class="s4-img"><img src="img/p05/cover.jpg" alt="Bivacco 2169" /></div>
+          <div class="s4-cap">
+            <strong>05 · Bivacco 2169</strong>
+            <span>ALTA QUOTA</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-bottom">
+        <span>PROGETTAZIONE · RESTAURO · URBANISTICA · TECNOLOGIA</span>
+        <span>SWIPE →</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: DARK — DISEGNO A MANO, RILIEVO & PARAMETRICO -->
+    <section class="ig-slide slide-dark">
+      <div class="slide-top">
+        <span>METODO &amp; RAPPRESENTAZIONE</span>
+        <span>05 / 06</span>
+      </div>
+
+      <div>
+        <h2 class="s5-quote">«Dietro ogni disegno c’è un ragionamento che gli dà valore.»</h2>
+        <p class="s5-sub">Dalla geometria descrittiva a mano libera alla fotogrammetria e al design parametrico.</p>
+      </div>
+
+      <div class="s5-grid">
+        <div class="s5-card">
+          <div class="s5-img"><img src="img/p10/cover.jpg" alt="Disegno a mano" /></div>
+          <div class="s5-cap">10 · Disegno a Mano</div>
+        </div>
+        <div class="s5-card">
+          <div class="s5-img"><img src="img/p08/cover.jpg" alt="Rilievo fotogrammetrico" /></div>
+          <div class="s5-cap">08 · Rilievo &amp; Fotogrammetria</div>
+        </div>
+        <div class="s5-card wide">
+          <div class="s5-img dark-bg cover"><img src="img/p09/cover.jpg" alt="Haesley Nine Bridges Parametrico" /></div>
+          <div class="s5-cap">09 · Haesley Nine Bridges — Studio Parametrico (Grasshopper)</div>
+        </div>
+      </div>
+
+      <div class="slide-bottom">
+        <span>GRAFITE · METASHAPE · AUTOCAD · REVIT · GRASSHOPPER</span>
+        <span>SWIPE →</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: CHIUSURA MOBILE + CV + LINK IN BIO -->
+    <section class="ig-slide">
+      <div class="slide-top">
+        <span>PORTFOLIO &amp; CURRICULUM VITAE</span>
+        <span>06 / 06</span>
+      </div>
+
+      <div class="s6-center">
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div>
+              <div class="phone-notch"></div>
+              <div class="phone-head">
+                <h3>NICCOLÒ<br>CAROTENUTO</h3>
+                <span>INGEGNERIA EDILE-ARCHITETTURA</span>
+              </div>
+              <div class="phone-img">
+                <img src="img/p06/cover.jpg" alt="Masterplan Spoleto" />
+              </div>
+              <div class="phone-features">
+                <div class="phone-pill"><span>10 Progetti Completi</span><strong>PDF ↗</strong></div>
+                <div class="phone-pill"><span>Curriculum Vitae</span><strong>IT / EN</strong></div>
+                <div class="phone-pill"><span>Tavole Zoomabili</span><strong>+</strong></div>
+              </div>
+            </div>
+            <div class="phone-cta">Esplora Portfolio ↗</div>
+          </div>
+        </div>
+
+        <div class="s6-cta-block">
+          <h2>ESPLORA IL SITO<br>COMPLETO.</h2>
+          <p>Portfolio interattivo, presentazioni complete e CV scaricabile in IT / EN.</p>
+          <div class="s6-badge">Link in Bio ↗</div>
+        </div>
+      </div>
+
+      <div class="slide-bottom">
+        <span>NICCOLÒ CAROTENUTO</span>
+        <span style="text-transform:none; letter-spacing:0.03em;">ncarotenuto6@gmail.com</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
